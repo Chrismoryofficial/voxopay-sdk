@@ -11,7 +11,7 @@ final class Invoices extends AbstractResource
      * POST /v1/invoices. Returns ['invoice' => [...]], created as DRAFT unless send=true.
      *
      * @param array<string,mixed> $params currency, customer{email,name,address}, items[{description,quantity,unitPrice}],
-     *                                    taxBp, dueDate, notes, send
+     *                                    taxPercent (18 = 18%), dueDate, notes, send
      */
     public function create(array $params, ?string $idempotencyKey = null): array
     {

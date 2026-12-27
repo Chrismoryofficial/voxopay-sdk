@@ -21,7 +21,7 @@ const voxo = new VoxoPay(process.env.VOXOPAY_SECRET_KEY!, {
 
 try {
   const { charge } = await voxo.charges.create(
-    { amount: 250000, currency: 'TZS', method: 'MOBILE_MONEY', customer: { phone: '255700000000' }, reference: 'order-10482' },
+    { amount: '250000', currency: 'TZS', method: 'MOBILE_MONEY', customer: { phone: '255700000000' }, reference: 'order-10482' },
     { idempotencyKey: 'order-10482' },
   );
 } catch (error) {

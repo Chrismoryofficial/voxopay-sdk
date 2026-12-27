@@ -4,14 +4,14 @@ import { VoxoPay, VoxoPayApiError } from '../../node/dist/index.js';
 
 const voxo = new VoxoPay(process.env.VOXOPAY_SECRET_KEY);
 
-const quote = await voxo.transfers.quote({ amount: 50000, currency: 'TZS', method: 'MOBILE_MONEY' });
+const quote = await voxo.transfers.quote({ amount: '50000', currency: 'TZS', method: 'MOBILE_MONEY' });
 console.log(`fee ${quote.fee}, total ${quote.total}, available ${quote.available}`);
 if (!quote.sufficient) process.exit(1);
 
 try {
   const { transfer } = await voxo.transfers.create(
     {
-      amount: 50000,
+      amount: '50000',
       currency: 'TZS',
       method: 'MOBILE_MONEY',
       destination: { phone: '255700000000', network: 'MPESA' },

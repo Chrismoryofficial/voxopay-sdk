@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Amounts are written as strings in the docs and examples (`"12.50"`); the clients
+  check the string format before sending. Whole numbers still mean the smallest unit.
+- Invoice examples use `taxPercent` (18 = 18%).
+
 ### Added
 
 - `gateway` on checkout sessions (pins the session to one gateway, as on charges).

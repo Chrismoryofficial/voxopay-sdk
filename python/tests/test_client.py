@@ -78,6 +78,17 @@ class ClientTests(unittest.TestCase):
         VoxoPay("sk_test_xxx", base_url="https://voxopay.test/v1", transport=t).ping()
         self.assertEqual(t.requests[0]["url"], "https://voxopay.test/v1/ping")
 
+    def test_string_amount_is_sent_unchanged(self):
+        client, t, _ = make([(201, {"charge": {"id": "ch_1"}})])
+        client.charges.create({"amount": "12.50", "currency": "USD", "method": "CARD"}, idempotency_key="order-12")
+        self.assertEqual(json.loads(t.requests[0]["body"])["amount"], "12.50")
+
+    def test_badly_written_amount_string_is_refused(self):
+        client, t, _ = make([])
+        with self.assertRaises(TypeError):
+            client.charges.create({"amount": "12,50", "currency": "USD", "method": "CARD"})
+        self.assertEqual(t.requests, [])
+
     def test_float_amount_is_refused_before_sending(self):
         client, t, _ = make([])
         with self.assertRaises(TypeError):

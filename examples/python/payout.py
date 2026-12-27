@@ -10,7 +10,7 @@ from voxopay import ApiError, VoxoPay
 
 voxo = VoxoPay(os.environ["VOXOPAY_SECRET_KEY"])
 
-quote = voxo.transfers.quote(amount=50000, currency="TZS", method="MOBILE_MONEY")
+quote = voxo.transfers.quote(amount="50000", currency="TZS", method="MOBILE_MONEY")
 print(f"fee {quote['fee']}, total {quote['total']}, available {quote['available']}")
 if not quote["sufficient"]:
     sys.exit("Not enough balance for this payout.")
@@ -18,7 +18,7 @@ if not quote["sufficient"]:
 try:
     transfer = voxo.transfers.create(
         {
-            "amount": 50000,
+            "amount": "50000",
             "currency": "TZS",
             "method": "MOBILE_MONEY",
             "destination": {"phone": "255700000000", "network": "MPESA"},

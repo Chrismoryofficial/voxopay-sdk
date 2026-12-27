@@ -4,9 +4,10 @@ Base: `https://voxopay.com/v1`. Every request needs
 `Authorization: Bearer sk_test_…` (or `sk_live_…`). Request and response
 bodies are JSON; field names are camelCase.
 
-Every amount is an integer in the currency's smallest unit. The API also
-accepts a decimal string such as `"12.50"` and converts it with the
-currency's scale; the clients in this repository refuse floats.
+Send amounts as strings written normally: `"12.50"` USD, `"250000"` TZS.
+A JSON integer without quotes is read in the currency's smallest unit
+(`1250` USD is 12.50). Floats are refused. Every amount in a response is an
+integer in the smallest unit, next to `amountFormatted` for display.
 
 Each scope comes from the key. A key without the scope gets `403`
 `scope_missing`, with `details.required` naming the scope.
@@ -194,8 +195,8 @@ payer choose), `minAmount`, `description`, `slug`, `methods`, `singleUse`,
 | POST | `/invoices/{id}/send` | `invoices:write` |
 
 `POST /invoices`: `currency`, `customer` (`email` and `name` required,
-`address`), `items[]` (`description`, `quantity`, `unitPrice`), `taxBp`
-(basis points, `1800` = 18%), `dueDate`, `notes`, `send`.
+`address`), `items[]` (`description`, `quantity`, `unitPrice`), `taxPercent`
+(`18` = 18%; the older `taxBp` takes the rate times 100), `dueDate`, `notes`, `send`.
 
 ## Customers
 

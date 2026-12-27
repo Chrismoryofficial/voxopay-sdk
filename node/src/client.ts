@@ -59,7 +59,10 @@ export interface RequestOptions {
 
 type Query = Record<string, string | number | boolean | undefined | null>;
 
-/** Field names that hold money. A non-integer number here is always a bug. */
+/**
+ * Field names that hold money. Send a string such as "12.50", or an integer
+ * in the smallest unit. A number with a fraction is always a bug.
+ */
 const AMOUNT_FIELDS = new Set(['amount', 'minAmount', 'unitPrice', 'expectedFee']);
 
 function assertIntegerAmounts(value: unknown, path = ''): void {
@@ -71,7 +74,10 @@ function assertIntegerAmounts(value: unknown, path = ''): void {
   for (const [key, inner] of Object.entries(value)) {
     const here = path === '' ? key : `${path}.${key}`;
     if (typeof inner === 'number' && AMOUNT_FIELDS.has(key) && !Number.isInteger(inner)) {
-      throw new TypeError(`${here} must be an integer in the currency's smallest unit (12.50 USD is 1250), not ${inner}.`);
+      throw new TypeError(`${here} must be a string such as "12.50" (or an integer in the smallest unit), not the number ${inner}.`);
+    }
+    if (typeof inner === 'string' && AMOUNT_FIELDS.has(key) && !/^\d+(\.\d{1,8})?$/.test(inner)) {
+      throw new TypeError(`${here} must be written like "12.50" or "250000", not ${JSON.stringify(inner)}.`);
     }
     assertIntegerAmounts(inner, here);
   }
@@ -423,6 +429,9 @@ export class Invoices extends Resource {
       customer: { email: string; name: string; address?: string };
       items: Array<{ description: string; quantity?: number; unitPrice: number | string }>;
       /** Basis points: 1800 is 18%. */
+      /** The tax rate as a percentage: 18 is 18%. */
+      taxPercent?: number | string;
+      /** The same rate times 100 (1800 is 18%); taxPercent is simpler. */
       taxBp?: number;
       /** YYYY-MM-DD */
       dueDate?: string;

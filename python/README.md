@@ -19,7 +19,7 @@ voxo = VoxoPay(
 
 try:
     charge = voxo.charges.create(
-        {"amount": 250000, "currency": "TZS", "method": "MOBILE_MONEY",
+        {"amount": "250000", "currency": "TZS", "method": "MOBILE_MONEY",
          "customer": {"phone": "255700000000"}, "reference": "order-10482"},
         idempotency_key="order-10482",
     )["charge"]

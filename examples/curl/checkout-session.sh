@@ -8,7 +8,7 @@ curl -sS "${VOXOPAY_BASE_URL:-https://voxopay.com}/v1/checkout-sessions" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: checkout-order-10482" \
   -d '{
-    "amount": 45000,
+    "amount": "45000",
     "currency": "TZS",
     "description": "2 x School uniform",
     "successUrl": "https://your-site.example/orders/10482/thanks",

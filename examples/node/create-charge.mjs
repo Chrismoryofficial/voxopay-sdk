@@ -10,7 +10,7 @@ const orderId = `order-${process.argv[2] ?? '10482'}`;
 try {
   const { charge } = await voxo.charges.create(
     {
-      amount: 250000, // TZS has no minor unit: this is TZS 250,000
+      amount: '250000', // TZS 250,000
       currency: 'TZS',
       method: 'MOBILE_MONEY',
       customer: { phone: '255700000000' }, // international form, no plus

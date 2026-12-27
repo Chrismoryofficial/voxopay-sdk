@@ -82,6 +82,18 @@ test('accepts a base URL that already ends in /v1', async () => {
   assert.equal(sent[0]?.url, 'https://voxopay.test/v1/ping');
 });
 
+test('sends an amount written as a string unchanged', async () => {
+  const { voxo, sent } = client([{ status: 201, body: { charge: { id: 'ch_1' } } }]);
+  await voxo.charges.create({ amount: '12.50', currency: 'USD', method: 'CARD' }, { idempotencyKey: 'order-12' });
+  assert.equal(JSON.parse(sent[0]?.body ?? '{}').amount, '12.50');
+});
+
+test('refuses a badly written amount string before sending', async () => {
+  const { voxo, sent } = client([]);
+  await assert.rejects(voxo.charges.create({ amount: '12,50', currency: 'USD', method: 'CARD' }), TypeError);
+  assert.equal(sent.length, 0);
+});
+
 test('refuses a non-integer amount before sending', async () => {
   const { voxo, sent } = client([]);
   await assert.rejects(voxo.charges.create({ amount: 12.5, currency: 'USD', method: 'CARD' }), TypeError);

@@ -128,17 +128,24 @@ official docs). Test keys work for everyone.
 
 ## Amounts
 
-**Every amount is an integer in the currency's smallest unit.** There are no
-floats anywhere in the API.
+**Write amounts as strings, the way you would say them.**
 
-| Currency | `amount` | Means |
+| Currency | You send | It means |
 | --- | --- | --- |
-| USD | `1250` | 12.50 |
-| TZS | `250000` | 250,000 (no minor unit) |
-| USDC | `1500000` | 1.50 (six decimals) |
+| USD | `"12.50"` | 12.50 dollars |
+| TZS | `"250000"` | 250,000 shillings |
+| USDC | `"1.50"` | 1.50 USDC |
 
-The clients refuse a non-integer number in `amount`, `minAmount`,
-`unitPrice` or `expectedFee` before anything is sent.
+- Don't send a number with a decimal point (`12.5` without quotes): the
+  clients refuse it before sending, because floats can't hold money exactly.
+- A whole number without quotes is read in the currency's smallest unit, so
+  `1250` in USD is 12.50. Older integrations work this way and still do.
+  Pick one style: in USD, `"1250"` and `1250` are a hundred times apart.
+- Responses give `amount` as an integer in the smallest unit (for maths) and
+  `amountFormatted` (`"12.50"`, for display).
+- Rates are plain percentages where the API offers a `...Percent` field
+  (`taxPercent: 18` is 18%). Fields ending in `Bp` take the percentage times
+  100 (`150` is 1.5%).
 
 ## Creating a charge
 
@@ -160,14 +167,14 @@ $charge = $result['charge'];
 
 ```ts
 const { charge } = await voxo.charges.create(
-  { amount: 250000, currency: 'TZS', method: 'MOBILE_MONEY', customer: { phone: '255700000000' }, reference: 'order-10482' },
+  { amount: '250000', currency: 'TZS', method: 'MOBILE_MONEY', customer: { phone: '255700000000' }, reference: 'order-10482' },
   { idempotencyKey: 'order-10482' },
 );
 ```
 
 ```python
 charge = voxo.charges.create(
-    {"amount": 250000, "currency": "TZS", "method": "MOBILE_MONEY",
+    {"amount": "250000", "currency": "TZS", "method": "MOBILE_MONEY",
      "customer": {"phone": "255700000000"}, "reference": "order-10482"},
     idempotency_key="order-10482",
 )["charge"]
@@ -208,7 +215,7 @@ checkout session and send the payer to `session.url`:
 
 ```ts
 const { session } = await voxo.checkoutSessions.create({
-  amount: 4999, currency: 'USD', description: 'Pro plan, annual',
+  amount: '49.99', currency: 'USD', description: 'Pro plan, annual',
   successUrl: 'https://your-site.example/thanks', cancelUrl: 'https://your-site.example/cart',
 });
 ```

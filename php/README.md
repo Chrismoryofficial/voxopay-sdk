@@ -21,7 +21,7 @@ $voxo = new Client(getenv('VOXOPAY_SECRET_KEY'), [
 
 try {
     $charge = $voxo->charges->create([
-        'amount' => 250000,
+        'amount' => '250000',
         'currency' => 'TZS',
         'method' => 'MOBILE_MONEY',
         'customer' => ['phone' => '255700000000'],

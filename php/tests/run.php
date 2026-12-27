@@ -133,6 +133,20 @@ $test('accepts a base URL that already ends in /v1', static function (): void {
     check($t->requests[0]['url'] === 'https://voxopay.test/v1/ping', $t->requests[0]['url']);
 });
 
+$test('sends an amount written as a string unchanged', static function (): void {
+    $t = new FakeTransport([json(201, ['charge' => ['id' => 'ch_1']])]);
+    client($t)->charges->create(['amount' => '12.50', 'currency' => 'USD', 'method' => 'CARD'], 'order-12');
+    check(json_decode((string) $t->requests[0]['body'], true)['amount'] === '12.50');
+});
+
+$test('refuses a badly written amount string before sending', static function (): void {
+    $t = new FakeTransport([]);
+    expectThrows(InvalidArgumentException::class, static fn () => client($t)->charges->create([
+        'amount' => '12,50', 'currency' => 'USD', 'method' => 'CARD',
+    ]));
+    check($t->requests === []);
+});
+
 $test('refuses a float amount before sending', static function (): void {
     $t = new FakeTransport([]);
     expectThrows(InvalidArgumentException::class, static fn () => client($t)->charges->create([

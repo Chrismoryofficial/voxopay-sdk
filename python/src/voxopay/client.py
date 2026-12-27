@@ -51,8 +51,10 @@ def _assert_integer_amounts(value: Any, path: str = "") -> None:
             here = f"{path}.{key}" if path else str(key)
             if key in _AMOUNT_FIELDS and isinstance(inner, float):
                 raise TypeError(
-                    f"{here} must be an integer in the currency's smallest unit (12.50 USD is 1250), not {inner!r}."
+                    f"{here} must be a string such as \"12.50\" (or an integer in the smallest unit), not {inner!r}."
                 )
+            if key in _AMOUNT_FIELDS and isinstance(inner, str) and not re.fullmatch(r"\d+(\.\d{1,8})?", inner):
+                raise TypeError(f"{here} must be written like \"12.50\" or \"250000\", not {inner!r}.")
             _assert_integer_amounts(inner, here)
     elif isinstance(value, (list, tuple)):
         for i, item in enumerate(value):
@@ -353,7 +355,7 @@ class Invoices(_Resource):
 
     def create(self, params: Mapping[str, Any], *, idempotency_key: Optional[str] = None) -> Dict[str, Any]:
         """Fields: currency, customer{email,name,address}, items[{description,quantity,unitPrice}],
-        taxBp, dueDate, notes, send."""
+        taxPercent (18 = 18%), dueDate, notes, send."""
         return self._client.request("POST", "/invoices", body=params, idempotency_key=idempotency_key)
 
     def retrieve(self, invoice_id: str) -> Dict[str, Any]:

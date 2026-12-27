@@ -16,7 +16,7 @@ $voxo = new VoxoPay\Client((string) getenv('VOXOPAY_SECRET_KEY'));
 $link = $voxo->links->create([
     'title' => 'Weekend safari deposit',
     'currency' => 'TZS',
-    'amount' => 150000,
+    'amount' => '150000',
     'description' => 'Pays the deposit for a 2-day safari. The rest is due on arrival.',
     'redirectUrl' => 'https://your-site.example/thanks',
 ], 'link-safari-deposit')['link'];

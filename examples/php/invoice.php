@@ -17,10 +17,10 @@ $invoice = $voxo->invoices->create([
     'currency' => 'TZS',
     'customer' => ['name' => 'Asha Hassan', 'email' => 'asha@example.com'],
     'items' => [
-        ['description' => 'Website design', 'quantity' => 1, 'unitPrice' => 800000],
-        ['description' => 'Hosting, 12 months', 'quantity' => 12, 'unitPrice' => 15000],
+        ['description' => 'Website design', 'quantity' => 1, 'unitPrice' => '800000'],
+        ['description' => 'Hosting, 12 months', 'quantity' => 12, 'unitPrice' => '15000'],
     ],
-    'taxBp' => 1800,               // basis points: 1800 = 18%
+    'taxPercent' => 18,            // 18% tax
     'dueDate' => date('Y-m-d', strtotime('+14 days')),
     'notes' => 'Thank you for your business.',
     'send' => true,                // email it now

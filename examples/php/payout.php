@@ -14,7 +14,7 @@ use VoxoPay\Exception\ApiException;
 
 $voxo = new VoxoPay\Client((string) getenv('VOXOPAY_SECRET_KEY'));
 
-$quote = $voxo->transfers->quote(['amount' => 50000, 'currency' => 'TZS', 'method' => 'MOBILE_MONEY']);
+$quote = $voxo->transfers->quote(['amount' => '50000', 'currency' => 'TZS', 'method' => 'MOBILE_MONEY']);
 echo "Fee {$quote['fee']}, total {$quote['total']}, available {$quote['available']}\n";
 
 if (!$quote['sufficient']) {
@@ -24,7 +24,7 @@ if (!$quote['sufficient']) {
 try {
     // The key is your own payout id: a retry after a timeout cannot pay twice.
     $transfer = $voxo->transfers->create([
-        'amount' => 50000,
+        'amount' => '50000',
         'currency' => 'TZS',
         'method' => 'MOBILE_MONEY',
         'destination' => ['phone' => '255700000000', 'network' => 'MPESA'],

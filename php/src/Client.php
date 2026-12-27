@@ -306,8 +306,10 @@ final class Client
                 self::assertIntegerAmounts($value, $here);
             } elseif (is_float($value) && in_array((string) $key, self::AMOUNT_FIELDS, true)) {
                 throw new \InvalidArgumentException(
-                    $here . ' must be an integer in the currency\'s smallest unit (12.50 USD is 1250), not a float.'
+                    $here . ' must be a string such as "12.50" (or an integer in the smallest unit), not a float.'
                 );
+            } elseif (is_string($value) && in_array((string) $key, self::AMOUNT_FIELDS, true) && preg_match('/^\d+(\.\d{1,8})?$/', $value) !== 1) {
+                throw new \InvalidArgumentException($here . ' must be written like "12.50" or "250000", not "' . $value . '".');
             }
         }
     }

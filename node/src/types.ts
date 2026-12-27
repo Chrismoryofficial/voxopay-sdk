@@ -1,8 +1,9 @@
 /**
  * Shapes returned by the VoxoPay public API.
  *
- * Every amount is an integer in the currency's smallest unit
- * (USD 12.50 is 1250; TZS has no minor unit, so TZS 1,500 is 1500).
+ * Send amounts as strings written normally ("12.50" USD, "250000" TZS).
+ * Amounts in responses are integers in the currency's smallest unit
+ * (USD 12.50 comes back as 1250), with `amountFormatted` for display.
  * Objects may gain fields over time, so treat these as minimums.
  */
 
