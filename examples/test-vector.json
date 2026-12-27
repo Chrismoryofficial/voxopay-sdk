@@ -1,0 +1,7 @@
+{
+  "comment": "Shared webhook test vector. Every verifier in this repository must accept it with now = timestamp.",
+  "secret": "whsec_test_vector",
+  "timestamp": 1767000000,
+  "body": "{\"id\":\"evt_test_1\",\"type\":\"charge.succeeded\",\"data\":{\"charge\":{\"id\":\"txn_test_1\",\"status\":\"SUCCEEDED\"}}}",
+  "header": "t=1767000000,v1=5df6452ff38bf57979834f3c4b0f07c0d70f3ad84a13b68a0af252ebedb50080"
+}

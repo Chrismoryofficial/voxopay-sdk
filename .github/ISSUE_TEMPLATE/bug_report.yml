@@ -1,0 +1,35 @@
+name: Bug report
+description: Something in a client library or an example does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste a secret key, a webhook secret or a customer's personal data here.
+        Security problems go through SECURITY.md, not an issue.
+  - type: dropdown
+    id: library
+    attributes:
+      label: Which part?
+      options: [PHP client, Node.js client, Python client, An example, The API reference]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Library version and runtime
+      placeholder: "voxopay 0.1.0 on Node 22"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: Include the error code and the request reference from the error, if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest code that shows it
+      render: text

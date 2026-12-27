@@ -1,0 +1,38 @@
+# Secrets: never commit keys or webhook secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# PHP
+php/vendor/
+php/composer.lock
+.phpunit.cache/
+
+# Node
+node/node_modules/
+node/dist/
+node/package-lock.json
+*.tgz
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# .NET
+examples/other/csharp/bin/
+examples/other/csharp/obj/

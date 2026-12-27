@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/Chrismoryofficial/voxopay-sdk/blob/main/SECURITY.md
+    about: Please report security problems privately, never in a public issue.
+  - name: Help with your VoxoPay account
+    url: https://voxopay.com
+    about: Account, payout and verification questions go to support on the site.

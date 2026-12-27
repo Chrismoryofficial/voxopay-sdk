@@ -1,0 +1,44 @@
+<!doctype html>
+<!--
+  A pay button for any web page. It calls YOUR server (for example the
+  Next.js /api/checkout route next to this file), which creates the checkout
+  with the secret key and returns the page address. Secret keys never go in
+  a browser.
+-->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay for order 10482</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 28rem; margin: 4rem auto; padding: 0 1rem; color: #0f172a; }
+  button { font: inherit; padding: .7rem 1.4rem; border: 0; border-radius: 10px; background: #1a4fd6; color: #fff; cursor: pointer; }
+  button[disabled] { opacity: .6; cursor: progress; }
+  .err { color: #b91c1c; }
+</style>
+<h1>2 x School uniform</h1>
+<p>TZS 45,000</p>
+<button id="pay" type="button">Pay now</button>
+<p id="msg" role="status"></p>
+<script>
+  const button = document.getElementById('pay');
+  const msg = document.getElementById('msg');
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    msg.textContent = '';
+    try {
+      const res = await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId: '10482' }),
+      });
+      if (!res.ok) throw new Error('Payment could not start');
+      const { url } = await res.json();
+      window.location.assign(url);
+    } catch (error) {
+      msg.textContent = error.message;
+      msg.className = 'err';
+      button.disabled = false;
+    }
+  });
+</script>
+</html>
