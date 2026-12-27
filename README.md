@@ -5,9 +5,9 @@
 <p align="center">
   <a href="https://github.com/Chrismoryofficial/voxopay-sdk/actions/workflows/tests.yml"><img src="https://github.com/Chrismoryofficial/voxopay-sdk/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0f172a" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/PHP-8.1%2B-1a4fd6" alt="PHP 8.1+">
-  <img src="https://img.shields.io/badge/Node.js-18%2B-1a4fd6" alt="Node.js 18+">
-  <img src="https://img.shields.io/badge/Python-3.9%2B-1a4fd6" alt="Python 3.9+">
+  <img src="docs/assets/badges/php.svg" alt="PHP 8.1+">
+  <img src="docs/assets/badges/node.svg" alt="Node.js 18+">
+  <img src="docs/assets/badges/python.svg" alt="Python 3.9+">
 </p>
 
 # VoxoPay integration kit

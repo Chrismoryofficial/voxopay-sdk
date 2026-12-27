@@ -215,6 +215,8 @@ export interface CreateCheckoutSessionParams {
   callbackUrl?: string;
   /** 5 to 1440. */
   expiresInMinutes?: number;
+  /** Pin the session to one gateway id from `gateways()`. */
+  gateway?: string;
 }
 
 export interface WebhookEvent<T = Record<string, unknown>> {

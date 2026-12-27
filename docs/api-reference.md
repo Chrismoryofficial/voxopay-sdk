@@ -164,7 +164,8 @@ Use the subaccount's `code` as `subaccountCode` on a charge.
 
 `POST /checkout-sessions`: `amount`, `currency` (required), `description`,
 `methods`, `customer` (`email`, `name`, `phone`), `successUrl`, `cancelUrl`,
-`metadata`, `callbackUrl`, `expiresInMinutes` (5–1440, default 30). Returns
+`metadata`, `callbackUrl`, `expiresInMinutes` (5–1440, default 30), `gateway`
+(optional; one id from `GET /gateways`, as on `POST /charges`). Returns
 `{ session }` with `url` to send the payer to.
 
 `GET /checkout-sessions/{id}` returns `{ session, charge }` (`charge` is

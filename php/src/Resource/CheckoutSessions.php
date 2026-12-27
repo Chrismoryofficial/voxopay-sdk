@@ -11,7 +11,7 @@ final class CheckoutSessions extends AbstractResource
      * POST /v1/checkout-sessions. Returns ['session' => [...]]; send the payer to session.url.
      *
      * @param array<string,mixed> $params amount, currency, description, methods, customer,
-     *                                    successUrl, cancelUrl, metadata, callbackUrl, expiresInMinutes
+     *                                    successUrl, cancelUrl, metadata, callbackUrl, expiresInMinutes, gateway
      */
     public function create(array $params, ?string $idempotencyKey = null): array
     {
